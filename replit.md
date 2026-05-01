@@ -16,6 +16,17 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Natural Hemp Topicals (`artifacts/natural-hemp`)
+- **Type**: react-vite (static frontend, no backend)
+- **Preview path**: `/` (root)
+- **Purpose**: Premium ecommerce site for Natural Hemp Topicals CBD brand
+- **Pages**: Home (`/`), Products (`/products`), Product Detail (`/products/:slug`), About (`/about`), Contact (`/contact`)
+- **Products**: Recovery Pro, Swing Oil Roll On, After The Sun Spray On with Aloe, Hands & Feet with Magnesium
+- **Design**: Deep forest green + gold/amber brand palette, Fraunces headings, Plus Jakarta Sans body text
+- **Assets**: All product label images from `attached_assets/` directory via `@assets/` Vite alias
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
