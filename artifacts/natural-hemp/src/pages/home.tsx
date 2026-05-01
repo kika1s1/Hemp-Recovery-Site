@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { PRODUCTS } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Leaf, Shield, Activity, Droplets } from "lucide-react";
+import { ArrowRight, ShieldCheck, Shield, Activity, Droplets, Sprout } from "lucide-react";
 
 import allProductsLabel from "@assets/cd592a236c0f992ea2cff042e75d0d33f3f5ce062e56b051983dbbc04b8d39_1777647121175.png";
 import missionImage from "@assets/3d4a01f09b5760e178ff61a3ebff0c7f9a47bf40144c51637e2c230b1e5c84_1777647121174.png";
@@ -39,7 +39,7 @@ export default function Home() {
               className="max-w-2xl"
             >
               <motion.div variants={FADE_UP} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-                <Leaf size={16} />
+                <ShieldCheck size={16} />
                 <span>New York State Licensed</span>
               </motion.div>
               
@@ -97,7 +97,7 @@ export default function Home() {
       <section className="bg-primary text-primary-foreground py-10 border-y-4 border-secondary">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 text-center text-sm md:text-base font-medium tracking-wide">
-            <div className="flex items-center gap-2"><Leaf size={18} className="text-secondary" /> Plant Based</div>
+            <div className="flex items-center gap-2"><Sprout size={18} className="text-secondary" /> Plant Based</div>
             <div className="flex items-center gap-2"><Shield size={18} className="text-secondary" /> Lab Tested & Third Party Verified</div>
             <div className="flex items-center gap-2"><Activity size={18} className="text-secondary" /> THC Compliant (&lt;0.3%)</div>
             <div className="flex items-center gap-2"><Droplets size={18} className="text-secondary" /> Non-greasy & Fast Absorbing</div>
