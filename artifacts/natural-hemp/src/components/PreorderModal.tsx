@@ -5,6 +5,7 @@ import { X, Package, Truck, ChevronDown, ChevronUp } from "lucide-react";
 interface Product {
   slug: string;
   name: string;
+  price: number;
 }
 
 interface PreorderModalProps {
@@ -12,7 +13,6 @@ interface PreorderModalProps {
   onClose: () => void;
 }
 
-const PRICE_PER_BOTTLE = 59.99;
 const SHIPPING_FEE = 5.00;
 const FREE_SHIPPING_QTY = 5;
 
@@ -30,7 +30,7 @@ export function PreorderModal({ product, onClose }: PreorderModalProps) {
   const [error, setError] = useState("");
 
   const shipping = quantity >= FREE_SHIPPING_QTY ? 0 : SHIPPING_FEE;
-  const subtotal = PRICE_PER_BOTTLE * quantity;
+  const subtotal = product.price * quantity;
   const total = subtotal + shipping;
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {

@@ -19,7 +19,7 @@ const images: Record<string, string> = {
 };
 
 export default function Products() {
-  const [activePreorder, setActivePreorder] = useState<{ slug: string; name: string } | null>(null);
+  const [activePreorder, setActivePreorder] = useState<{ slug: string; name: string; price: number } | null>(null);
 
   return (
     <div className="pt-24 pb-20 bg-background min-h-screen">
@@ -96,7 +96,7 @@ export default function Products() {
                     </Link>
                   </h2>
 
-                  <p className="text-2xl font-bold text-secondary mb-4">$59.99</p>
+                  <p className="text-2xl font-bold text-secondary mb-4">${product.price.toFixed(2)}</p>
 
                   <p className="text-lg font-medium text-foreground/80 mb-4">
                     {product.subtitle}
@@ -122,10 +122,10 @@ export default function Products() {
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
                       data-testid={`btn-preorder-${product.slug}`}
-                      onClick={() => setActivePreorder({ slug: product.slug, name: product.name })}
+                      onClick={() => setActivePreorder({ slug: product.slug, name: product.name, price: product.price })}
                       className="flex-1 bg-primary text-primary-foreground font-semibold py-3.5 px-6 rounded-xl hover:bg-primary/90 transition-colors text-center"
                     >
-                      Pre-Order — $59.99
+                      Pre-Order — ${product.price.toFixed(2)}
                     </button>
                     <Link
                       href={`/products/${product.slug}`}

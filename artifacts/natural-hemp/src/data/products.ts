@@ -19,6 +19,7 @@ export interface Product {
   imageImport: string;
   application: string;
   color: string;
+  price: number; // in dollars
 }
 
 export const PRODUCTS: Product[] = [
@@ -27,7 +28,7 @@ export const PRODUCTS: Product[] = [
     slug: "recovery-pro",
     name: "Recovery Pro",
     subtitle: "Pump Release — 50 pumps, 125mg per pump",
-    description: "Designed for active lifestyles to soothe and restore muscles and joints. Perfect for post-workout recovery or daily maintenance.",
+    description: "Unmatched cannabinoid strength with medical terpenes creates the strongest topical available today. No one has this potency at this price point.",
     ingredients: "Fractionated Coconut Oil (MCT), Cannabis Sativa (Hemp) Extract, Blue Dream Terpenes, Arnica Montana Flower Extract, Menthol, Tocopherol (Vitamin E), Citric Acid",
     totalCannabinoids: "6000mg",
     profile: {
@@ -40,7 +41,8 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "recoveryProLabel",
     application: "Pump",
-    color: "bg-blue-900/10 text-blue-900"
+    color: "bg-blue-900/10 text-blue-900",
+    price: 39.99
   },
   {
     id: "2",
@@ -60,7 +62,8 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "swingOilLabel",
     application: "Roll-on",
-    color: "bg-amber-600/10 text-amber-700"
+    color: "bg-amber-600/10 text-amber-700",
+    price: 59.99
   },
   {
     id: "3",
@@ -80,7 +83,8 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "afterTheSunLabel",
     application: "Spray",
-    color: "bg-orange-500/10 text-orange-600"
+    color: "bg-orange-500/10 text-orange-600",
+    price: 59.99
   },
   {
     id: "4",
@@ -100,7 +104,8 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "handsFeetLabel",
     application: "Pump",
-    color: "bg-emerald-700/10 text-emerald-800"
+    color: "bg-emerald-700/10 text-emerald-800",
+    price: 59.99
   }
 ];
 

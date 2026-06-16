@@ -5,7 +5,13 @@ import { randomUUID } from 'crypto';
 
 const router: IRouter = Router();
 
-const PRODUCT_PRICE_CENTS = 5999; // $59.99
+const PRODUCT_PRICES_CENTS: Record<string, number> = {
+  'recovery-pro': 3999,  // $39.99
+  'swing-oil':    5999,  // $59.99
+  'after-the-sun': 5999, // $59.99
+  'hands-feet':   5999,  // $59.99
+};
+const DEFAULT_PRICE_CENTS = 5999;
 const SHIPPING_FEE_CENTS = 500;   // $5.00
 const FREE_SHIPPING_QTY = 5;      // 5+ items = free shipping
 
@@ -34,8 +40,9 @@ router.post('/preorders/checkout', async (req, res) => {
       return res.status(400).json({ error: 'Invalid quantity' });
     }
 
+    const unitPriceCents = PRODUCT_PRICES_CENTS[productSlug] ?? DEFAULT_PRICE_CENTS;
     const shipping = qty >= FREE_SHIPPING_QTY ? 0 : SHIPPING_FEE_CENTS;
-    const subtotal = PRODUCT_PRICE_CENTS * qty;
+    const subtotal = unitPriceCents * qty;
     const total = subtotal + shipping;
 
     const stripe = await getUncachableStripeClient();
@@ -50,7 +57,7 @@ router.post('/preorders/checkout', async (req, res) => {
             name: `${productName} (Pre-Order)`,
             description: `6000mg Cannabinoids — Natural Hemp Topicals. Ships once we reach 100 pre-orders!`,
           },
-          unit_amount: PRODUCT_PRICE_CENTS,
+          unit_amount: unitPriceCents,
         },
         quantity: qty,
       },
@@ -101,7 +108,7 @@ router.post('/preorders/checkout', async (req, res) => {
       productSlug,
       productName,
       quantity: qty,
-      unitPrice: PRODUCT_PRICE_CENTS,
+      unitPrice: unitPriceCents,
       shippingFee: shipping,
       totalAmount: total,
       status: 'pending',

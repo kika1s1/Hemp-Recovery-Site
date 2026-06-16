@@ -80,7 +80,7 @@ export default function ProductDetail() {
               {product.name}
             </h1>
 
-            <p className="text-3xl font-bold text-secondary mb-2">$59.99</p>
+            <p className="text-3xl font-bold text-secondary mb-2">${product.price.toFixed(2)}</p>
 
             <p className="text-base font-medium text-muted-foreground mb-6">
               {product.subtitle}
@@ -138,7 +138,7 @@ export default function ProductDetail() {
               onClick={() => setShowPreorder(true)}
               className="w-full bg-primary text-primary-foreground font-semibold py-4 px-8 rounded-xl hover:bg-primary/90 transition-colors text-lg"
             >
-              Pre-Order — $59.99
+              Pre-Order — ${product.price.toFixed(2)}
             </button>
             <p className="text-xs text-center text-muted-foreground mt-2">
               Ships when we hit 100 pre-orders. Free shipping on 5+ bottles.
@@ -186,7 +186,7 @@ export default function ProductDetail() {
 
       {showPreorder && (
         <PreorderModal
-          product={{ slug: product.slug, name: product.name }}
+          product={{ slug: product.slug, name: product.name, price: product.price }}
           onClose={() => setShowPreorder(false)}
         />
       )}
