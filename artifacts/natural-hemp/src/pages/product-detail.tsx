@@ -55,15 +55,15 @@ export default function ProductDetail() {
   const bgSrc = bgImages[product.slug];
 
   return (
-    <div className="pt-24 pb-20 min-h-screen relative">
+    <div className="pt-24 pb-20 min-h-screen relative overflow-hidden">
       {/* Full-screen background image */}
       {bgSrc && (
         <div
-          className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${bgSrc})` }}
         >
-          {/* Gradient overlay — fades image while keeping content readable */}
-          <div className="absolute inset-0 bg-background/85" />
+          {/* Subtle gradient — keeps text readable without hiding the image */}
+          <div className="absolute inset-0 bg-background/60" />
         </div>
       )}
       <div className="container mx-auto px-4 md:px-6">
