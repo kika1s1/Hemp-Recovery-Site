@@ -12,11 +12,23 @@ import swingOilLabel from "@assets/ebbefb566b01e123eda1102e16cb5f856dd3d64a4f19c
 import afterTheSunLabel from "@assets/8b1ef0e77bd65812cada8443917dbeb239fab544fb825518f0ba013a197a99_1777647121175.png";
 import handsFeetLabel from "@assets/0f3eb21423dbc845cbe47d35d223acc31beca326efbbb4e31ab99961d2cd1c_1777647121174.png";
 
+import bgRecoveryPro from "@assets/bg_recovery_pro.png";
+import bgSwingOil from "@assets/bg_swing_oil.png";
+import bgAfterTheSun from "@assets/bg_after_the_sun.png";
+import bgHandsFeet from "@assets/bg_hands_feet.png";
+
 const images: Record<string, string> = {
   recoveryProLabel,
   swingOilLabel,
   afterTheSunLabel,
   handsFeetLabel
+};
+
+const bgImages: Record<string, string> = {
+  "recovery-pro": bgRecoveryPro,
+  "swing-oil": bgSwingOil,
+  "after-the-sun": bgAfterTheSun,
+  "hands-feet": bgHandsFeet,
 };
 
 export default function ProductDetail() {
@@ -40,9 +52,20 @@ export default function ProductDetail() {
   }
 
   const imgKey = `${product.slug.replace(/-([a-z])/g, (_g, c) => c.toUpperCase())}Label`;
+  const bgSrc = bgImages[product.slug];
 
   return (
-    <div className="pt-24 pb-20 bg-background min-h-screen">
+    <div className="pt-24 pb-20 min-h-screen relative">
+      {/* Full-screen background image */}
+      {bgSrc && (
+        <div
+          className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${bgSrc})` }}
+        >
+          {/* Gradient overlay — fades image while keeping content readable */}
+          <div className="absolute inset-0 bg-background/85" />
+        </div>
+      )}
       <div className="container mx-auto px-4 md:px-6">
 
         <Link href="/products" className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary mb-10 transition-colors">

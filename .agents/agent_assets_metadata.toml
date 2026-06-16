@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "NpdxTAd0xARUYFnq2sp1f"
+uri = "file://attached_assets/bg_swing_oil.png"
+type = "image"
+title = "golfer swing golf course"
+
+[[generated]]
+id = "rbH67HvAjgn_PutjG4AYh"
+uri = "file://attached_assets/bg_recovery_pro.png"
+type = "image"
+title = "athlete post workout recovery"
+
+[[generated]]
+id = "NrL47IpF29swOqmCBXUtl"
+uri = "file://attached_assets/bg_after_the_sun.png"
+type = "image"
+title = "beach sunset relaxation"
+
+[[generated]]
+id = "12COxuqx0zCtFXwc4dNIf"
+uri = "file://attached_assets/bg_hands_feet.png"
+type = "image"
+title = "hands feet spa botanical"
