@@ -34,7 +34,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 z-50">
           <span className="font-serif text-xl md:text-2xl font-bold tracking-tight text-primary">
-            NATURAL HEMP<span className="text-secondary">.</span>
+            NATURAL HEMP TOPICALS<span className="text-secondary">.</span>
           </span>
         </Link>
 
