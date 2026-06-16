@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Leaf, Award, Activity } from "lucide-react";
+import { Sprout, Award, Activity } from "lucide-react";
 import missionImage from "@assets/3d4a01f09b5760e178ff61a3ebff0c7f9a47bf40144c51637e2c230b1e5c84_1777647121174.png";
 
 export default function About() {
@@ -81,7 +81,7 @@ export default function About() {
               className="bg-primary/5 rounded-3xl p-8 border border-primary/10 text-center"
             >
               <div className="mx-auto w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white mb-6">
-                <Leaf size={32} />
+                <Sprout size={32} />
               </div>
               <h3 className="font-serif text-2xl font-bold mb-4 text-primary">Plant Based</h3>
               <p className="text-muted-foreground leading-relaxed">
