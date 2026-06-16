@@ -63,7 +63,7 @@ export const PRODUCTS: Product[] = [
     imageImport: "swingOilLabel",
     application: "Roll-on",
     color: "bg-amber-600/10 text-amber-700",
-    price: 59.99
+    price: 39.99
   },
   {
     id: "3",
@@ -84,7 +84,7 @@ export const PRODUCTS: Product[] = [
     imageImport: "afterTheSunLabel",
     application: "Spray",
     color: "bg-orange-500/10 text-orange-600",
-    price: 59.99
+    price: 39.99
   },
   {
     id: "4",
@@ -105,7 +105,7 @@ export const PRODUCTS: Product[] = [
     imageImport: "handsFeetLabel",
     application: "Pump",
     color: "bg-emerald-700/10 text-emerald-800",
-    price: 59.99
+    price: 39.99
   }
 ];
 

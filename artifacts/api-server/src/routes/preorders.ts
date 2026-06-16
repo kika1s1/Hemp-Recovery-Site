@@ -6,12 +6,12 @@ import { randomUUID } from 'crypto';
 const router: IRouter = Router();
 
 const PRODUCT_PRICES_CENTS: Record<string, number> = {
-  'recovery-pro': 3999,  // $39.99
-  'swing-oil':    5999,  // $59.99
-  'after-the-sun': 5999, // $59.99
-  'hands-feet':   5999,  // $59.99
+  'recovery-pro':  3999, // $39.99
+  'swing-oil':     3999, // $39.99
+  'after-the-sun': 3999, // $39.99
+  'hands-feet':    3999, // $39.99
 };
-const DEFAULT_PRICE_CENTS = 5999;
+const DEFAULT_PRICE_CENTS = 3999;
 const SHIPPING_FEE_CENTS = 500;   // $5.00
 const FREE_SHIPPING_QTY = 5;      // 5+ items = free shipping
 
