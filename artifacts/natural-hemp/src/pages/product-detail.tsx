@@ -7,10 +7,10 @@ import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
 import { PreorderModal } from "@/components/PreorderModal";
 import { PreorderProgress } from "@/components/PreorderProgress";
 
-import recoveryProLabel from "@assets/442ffd625735f7d50bac88e9ab4a75ad40a8f47e7aa05d92d1ab50ee6a76ad_1777647121175.png";
-import swingOilLabel from "@assets/ebbefb566b01e123eda1102e16cb5f856dd3d64a4f19c453650191b12cdd7b_1777647121175.png";
+import recoveryProLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306c462177830d76cab1a7c_1786989228874.png";
+import swingOilLabel from "@assets/2405544df74674b0c1fc2cf5968b9bb63c2e00930c4e6064b0a7c602df9a5b_1786989215976.png";
 import afterTheSunLabel from "@assets/8b1ef0e77bd65812cada8443917dbeb239fab544fb825518f0ba013a197a99_1777647121175.png";
-import handsFeetLabel from "@assets/0f3eb21423dbc845cbe47d35d223acc31beca326efbbb4e31ab99961d2cd1c_1777647121174.png";
+import handsFeetLabel from "@assets/a4ee7c720fb7a47b41fa0e6d3c3fb6cc6b51eeaada9682f9d9e3dbb11aba4b_1786989209009.png";
 
 import bgRecoveryPro from "@assets/bg_recovery_pro.png";
 import bgSwingOil from "@assets/bg_swing_oil.png";
