@@ -9,7 +9,7 @@ import { PreorderProgress } from "@/components/PreorderProgress";
 
 import recoveryProLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306c462177830d76cab1a7c_1786989228874.png";
 import swingOilLabel from "@assets/2405544df74674b0c1fc2cf5968b9bb63c2e00930c4e6064b0a7c602df9a5b_1786989215976.png";
-import afterTheSunLabel from "@assets/bg_after_the_sun_label.png";
+import afterTheSunLabel from "@assets/image_1786990360168.png";
 import handsFeetLabel from "@assets/a4ee7c720fb7a47b41fa0e6d3c3fb6cc6b51eeaada9682f9d9e3dbb11aba4b_1786989209009.png";
 
 import bgRecoveryPro from "@assets/bg_recovery_pro.png";
