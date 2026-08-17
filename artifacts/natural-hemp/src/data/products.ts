@@ -41,7 +41,7 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "recoveryProLabel",
     application: "Pump",
-    color: "bg-blue-900/10 text-blue-900",
+    color: "bg-primary/10 text-primary",
     price: 39.99
   },
   {
@@ -62,7 +62,7 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "swingOilLabel",
     application: "Roll-on",
-    color: "bg-amber-600/10 text-amber-700",
+    color: "bg-primary/10 text-primary",
     price: 39.99
   },
   {
@@ -83,7 +83,7 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "afterTheSunLabel",
     application: "Spray",
-    color: "bg-orange-500/10 text-orange-600",
+    color: "bg-secondary/10 text-secondary",
     price: 39.99
   },
   {
@@ -104,7 +104,7 @@ export const PRODUCTS: Product[] = [
     },
     imageImport: "handsFeetLabel",
     application: "Pump",
-    color: "bg-emerald-700/10 text-emerald-800",
+    color: "bg-primary/10 text-primary",
     price: 39.99
   }
 ];

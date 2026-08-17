@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, ShieldCheck, Shield, Activity, Droplets, Sprout } from "lucide-react";
 
-import allProductsLabel from "@assets/cd592a236c0f992ea2cff042e75d0d33f3f5ce062e56b051983dbbc04b8d39_1777647121175.png";
+import allProductsLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306c462177830d76cab1a7c_1786989228874.png";
 import missionImage from "@assets/3d4a01f09b5760e178ff61a3ebff0c7f9a47bf40144c51637e2c230b1e5c84_1777647121174.png";
-import recoveryProLabel from "@assets/442ffd625735f7d50bac88e9ab4a75ad40a8f47e7aa05d92d1ab50ee6a76ad_1777647121175.png";
+import recoveryProLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306c462177830d76cab1a7c_1786989228874.png";
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
