@@ -16,13 +16,17 @@ async function initStripe() {
   }
   try {
     logger.info('Initializing Stripe schema...');
-    await runMigrations({ databaseUrl, schema: 'stripe' });
+    await runMigrations({ databaseUrl });
     logger.info('Stripe schema ready');
 
     const stripeSync = await getStripeSync();
-    const webhookBaseUrl = `https://${process.env.REPLIT_DOMAINS?.split(',')[0]}`;
-    await stripeSync.findOrCreateManagedWebhook(`${webhookBaseUrl}/api/stripe/webhook`);
-    logger.info('Webhook configured');
+    const configuredOrigin = process.env.PUBLIC_URL || (process.env.REPLIT_DOMAINS ? `https://${process.env.REPLIT_DOMAINS.split(',')[0]}` : '');
+    if (configuredOrigin) {
+      await stripeSync.findOrCreateManagedWebhook(`${configuredOrigin.replace(/\/$/, '')}/api/stripe/webhook`);
+      logger.info('Webhook configured');
+    } else {
+      logger.info('PUBLIC_URL not set — use Stripe CLI webhook forwarding for local test mode');
+    }
 
     stripeSync.syncBackfill()
       .then(() => logger.info('Stripe data synced'))

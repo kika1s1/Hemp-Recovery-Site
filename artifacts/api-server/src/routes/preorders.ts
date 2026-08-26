@@ -20,9 +20,9 @@ router.get('/preorders/count', async (_req, res) => {
   try {
     const total = await storage.getPreorderCount();
     const byProduct = await storage.getPreorderCountByProduct();
-    res.json({ total, goal: 100, byProduct });
+    return res.json({ total, goal: 100, byProduct });
   } catch (err: any) {
-    res.status(500).json({ error: 'Failed to fetch preorder count' });
+    return res.status(500).json({ error: 'Failed to fetch preorder count' });
   }
 });
 
@@ -115,9 +115,9 @@ router.post('/preorders/checkout', async (req, res) => {
       paid: false,
     });
 
-    res.json({ url: session.url });
+    return res.json({ url: session.url });
   } catch (err: any) {
-    res.status(500).json({ error: err.message || 'Failed to create checkout session' });
+    return res.status(500).json({ error: err.message || 'Failed to create checkout session' });
   }
 });
 
@@ -141,9 +141,9 @@ router.get('/preorders/success', async (req, res) => {
       return res.json({ success: true, preorder });
     }
 
-    res.json({ success: false, status: session.payment_status });
+    return res.json({ success: false, status: session.payment_status });
   } catch (err: any) {
-    res.status(500).json({ error: err.message || 'Failed to verify session' });
+    return res.status(500).json({ error: err.message || 'Failed to verify session' });
   }
 });
 

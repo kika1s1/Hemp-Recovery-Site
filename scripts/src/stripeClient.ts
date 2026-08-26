@@ -2,6 +2,10 @@ import Stripe from 'stripe';
 import { StripeSync } from 'stripe-replit-sync';
 
 async function getStripeCredentials(): Promise<{ secretKey: string; webhookSecret?: string }> {
+  const environmentKey = process.env.STRIPE_SECRET_KEY?.trim();
+  if (environmentKey) {
+    return { secretKey: environmentKey, webhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || undefined };
+  }
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   const xReplitToken = process.env.REPL_IDENTITY
     ? "repl " + process.env.REPL_IDENTITY
@@ -25,14 +29,15 @@ async function getStripeCredentials(): Promise<{ secretKey: string; webhookSecre
     throw new Error(`Failed to fetch Stripe credentials: ${resp.status} ${resp.statusText}`);
   }
 
-  const data = await resp.json();
+  const data = await resp.json() as { items?: { settings?: { secret?: string; secret_key?: string; webhook_secret?: string } }[] };
   const settings = data.items?.[0]?.settings;
+  const secretKey = settings?.secret ?? settings?.secret_key;
 
-  if (!settings?.secret_key) {
+  if (!secretKey) {
     throw new Error('Stripe integration not connected or missing secret key.');
   }
 
-  return { secretKey: settings.secret_key, webhookSecret: settings.webhook_secret };
+  return { secretKey, webhookSecret: settings?.webhook_secret };
 }
 
 export async function getUncachableStripeClient(): Promise<Stripe> {

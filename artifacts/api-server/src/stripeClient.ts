@@ -1,7 +1,30 @@
 import Stripe from 'stripe';
 import { StripeSync } from 'stripe-replit-sync';
 
-async function getStripeCredentials(): Promise<{ secretKey: string; webhookSecret?: string }> {
+type StripeCredentials = {
+  secretKey: string;
+  webhookSecret?: string;
+  mode: 'test' | 'live';
+  source: 'environment' | 'replit';
+};
+
+function modeFromKey(secretKey: string): 'test' | 'live' {
+  if (secretKey.startsWith('sk_test_')) return 'test';
+  if (secretKey.startsWith('sk_live_')) return 'live';
+  throw new Error('Stripe secret key must begin with sk_test_ or sk_live_.');
+}
+
+async function getStripeCredentials(): Promise<StripeCredentials> {
+  const environmentKey = process.env.STRIPE_SECRET_KEY?.trim();
+  if (environmentKey) {
+    return {
+      secretKey: environmentKey,
+      webhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || undefined,
+      mode: modeFromKey(environmentKey),
+      source: 'environment',
+    };
+  }
+
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   const xReplitToken = process.env.REPL_IDENTITY
     ? "repl " + process.env.REPL_IDENTITY
@@ -11,8 +34,7 @@ async function getStripeCredentials(): Promise<{ secretKey: string; webhookSecre
 
   if (!hostname || !xReplitToken) {
     throw new Error(
-      'Missing Replit environment variables. ' +
-      'Ensure the Stripe integration is connected via the Integrations tab.'
+      'Stripe is not configured. Set STRIPE_SECRET_KEY or connect Stripe through Replit Integrations.'
     );
   }
 
@@ -28,7 +50,7 @@ async function getStripeCredentials(): Promise<{ secretKey: string; webhookSecre
     throw new Error(`Failed to fetch Stripe credentials: ${resp.status} ${resp.statusText}`);
   }
 
-  const data = await resp.json();
+  const data = await resp.json() as { items?: { settings?: { secret?: string; webhook_secret?: string } }[] };
   const settings = data.items?.[0]?.settings;
 
   if (!settings?.secret) {
@@ -41,7 +63,24 @@ async function getStripeCredentials(): Promise<{ secretKey: string; webhookSecre
   return {
     secretKey: settings.secret,
     webhookSecret: settings.webhook_secret,
+    mode: modeFromKey(settings.secret),
+    source: 'replit',
   };
+}
+
+export async function getStripeStatus() {
+  try {
+    const credentials = await getStripeCredentials();
+    return { configured: true as const, mode: credentials.mode, source: credentials.source };
+  } catch {
+    return { configured: false as const, mode: null, source: null };
+  }
+}
+
+export async function getStripeWebhookSecret() {
+  const { webhookSecret } = await getStripeCredentials();
+  if (!webhookSecret) throw new Error('Stripe webhook secret is not configured.');
+  return webhookSecret;
 }
 
 export async function getUncachableStripeClient(): Promise<Stripe> {
