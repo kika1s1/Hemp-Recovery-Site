@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { BarChart3, Box, ChevronRight, CircleDollarSign, ExternalLink, LayoutDashboard, LockKeyhole, LogOut, Menu, PackageCheck, RefreshCw, Search, ShieldCheck, ShoppingBag, Truck, Users, X } from "lucide-react";
+import { ArrowRight, BarChart3, Box, ChevronRight, CircleDollarSign, ExternalLink, Eye, EyeOff, LayoutDashboard, LockKeyhole, LogOut, Mail, Menu, PackageCheck, RefreshCw, Search, ShieldCheck, ShoppingBag, Truck, Users, X } from "lucide-react";
 
 interface OrderItem { productName: string; quantity: number; unitPrice: number }
 interface AdminOrder { id: string; orderNumber: string; customerName: string; customerEmail: string; totalAmount: number; status: string; paid: boolean; createdAt: string; carrier?: string; trackingNumber?: string; trackingUrl?: string; estimatedDelivery?: string; items: OrderItem[] }
@@ -88,9 +88,70 @@ export default function Admin() {
 }
 
 function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
-  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [error, setError] = useState(""); const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [error, setError] = useState(""); const [loading, setLoading] = useState(false); const [showPassword, setShowPassword] = useState(false);
   async function submit(event: React.FormEvent) { event.preventDefault(); setLoading(true); setError(""); try { const response = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) }); await readApiResponse(response); onSuccess(); } catch (reason: any) { setError(reason.message || "Sign in failed."); } finally { setLoading(false); } }
-  return <div className="min-h-screen bg-[#0d223d] flex items-center justify-center p-4 relative overflow-hidden"><div className="absolute -top-48 -right-48 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl"/><div className="absolute -bottom-48 -left-48 w-96 h-96 rounded-full bg-red-400/10 blur-3xl"/><div className="w-full max-w-md relative"><div className="text-center text-white mb-7"><div className="w-14 h-14 rounded-xl bg-white text-[#102846] font-serif font-black text-2xl flex items-center justify-center mx-auto mb-4">N</div><p className="font-bold tracking-widest">NATURAL HEMP TOPICALS</p><p className="text-xs text-white/45 uppercase tracking-[0.2em] mt-1">Operations Portal</p></div><form onSubmit={submit} className="bg-white rounded-2xl p-7 sm:p-8 shadow-2xl"><div className="flex items-center gap-3 mb-6"><div className="w-10 h-10 rounded-lg bg-[#102846]/10 text-[#102846] flex items-center justify-center"><LockKeyhole size={20}/></div><div><h1 className="font-bold text-xl">Super admin sign in</h1><p className="text-xs text-slate-500">Restricted business operations</p></div></div><label className="block text-sm font-semibold mb-4">Email address<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" className="mt-1.5 w-full border border-slate-200 rounded-lg px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-[#17365f]/20" placeholder="admin@company.com"/></label><label className="block text-sm font-semibold">Password<input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" className="mt-1.5 w-full border border-slate-200 rounded-lg px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-[#17365f]/20" placeholder="••••••••••••"/></label>{error && <p className="mt-4 bg-red-50 border border-red-200 text-red-700 rounded-lg p-3 text-sm">{error}</p>}<button disabled={loading} className="mt-6 w-full bg-[#102846] text-white py-3.5 rounded-lg font-semibold disabled:opacity-60">{loading ? "Verifying…" : "Access dashboard"}</button><div className="mt-5 flex items-start gap-2 text-xs text-slate-500"><ShieldCheck size={16} className="text-emerald-600 shrink-0"/><span>Protected with an encrypted, HTTP-only session and rate-limited sign-in.</span></div></form></div></div>;
+  return <main className="min-h-screen bg-white lg:grid lg:grid-cols-[minmax(0,1.12fr)_minmax(440px,0.88fr)]">
+    <section className="relative hidden lg:flex min-h-screen overflow-hidden bg-[#0b213e] px-12 py-10 xl:px-20 xl:py-14 text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_12%,rgba(45,125,120,0.22),transparent_34%),radial-gradient(circle_at_85%_88%,rgba(200,51,46,0.18),transparent_34%)]"/>
+      <div className="absolute -left-28 bottom-20 h-80 w-80 rounded-full border border-white/5"/>
+      <div className="absolute -left-12 bottom-36 h-48 w-48 rounded-full border border-white/5"/>
+      <div className="relative z-10 flex w-full max-w-2xl flex-col">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white font-serif text-xl font-black text-[#102846] shadow-lg shadow-black/10">N</div>
+          <div><p className="text-sm font-bold tracking-[0.16em]">NATURAL HEMP TOPICALS</p><p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-white/45">Operations portal</p></div>
+        </div>
+
+        <div className="my-auto py-16">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-emerald-300/80">Command center</p>
+          <h1 className="max-w-xl font-serif text-5xl font-bold leading-[1.06] xl:text-6xl">Operate with clarity.<br/><span className="text-white/45">Deliver with confidence.</span></h1>
+          <p className="mt-7 max-w-lg text-base leading-7 text-slate-300">A secure workspace for the people responsible for revenue, fulfillment, and every customer delivery.</p>
+
+          <div className="mt-11 grid max-w-xl gap-3 sm:grid-cols-3">
+            {[
+              { icon: BarChart3, title: "Revenue", detail: "Live sales analytics" },
+              { icon: PackageCheck, title: "Orders", detail: "Fulfillment control" },
+              { icon: Truck, title: "Shipping", detail: "Mandatory tracking" },
+            ].map(({ icon: Icon, title, detail }) => <div key={title} className="rounded-xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm"><Icon size={19} className="mb-4 text-emerald-300"/><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-xs text-white/45">{detail}</p></div>)}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 text-xs text-white/45"><ShieldCheck size={16} className="text-emerald-300"/><span>Private access for authorized operations personnel</span></div>
+      </div>
+    </section>
+
+    <section className="relative flex min-h-screen items-center justify-center bg-[#f7f8fa] px-5 py-10 sm:px-10 lg:px-12 xl:px-20">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent lg:hidden"/>
+      <div className="w-full max-w-md">
+        <div className="mb-10 flex items-center gap-3 lg:hidden">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#102846] font-serif text-xl font-black text-white">N</div>
+          <div><p className="text-sm font-bold tracking-[0.12em] text-[#102846]">NATURAL HEMP TOPICALS</p><p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-slate-400">Operations portal</p></div>
+        </div>
+
+        <div className="mb-8">
+          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#102846] shadow-sm"><LockKeyhole size={21}/></div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c8332e]">Secure administrator access</p>
+          <h2 className="font-serif text-4xl font-bold tracking-tight text-[#102846]">Welcome back</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-500">Sign in to manage sales, orders, products, and customer shipments.</p>
+        </div>
+
+        <form onSubmit={submit} className="space-y-5" noValidate>
+          <label className="block text-sm font-semibold text-slate-800">Email address
+            <span className="relative mt-2 block"><Mail aria-hidden="true" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"/><input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" aria-describedby={error ? "admin-login-error" : undefined} className="h-13 w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-4 text-[15px] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#17365f] focus:ring-4 focus:ring-[#17365f]/10" placeholder="admin@naturalhemp.com"/></span>
+          </label>
+          <label className="block text-sm font-semibold text-slate-800">Password
+            <span className="relative mt-2 block"><LockKeyhole aria-hidden="true" size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"/><input required type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" aria-describedby={error ? "admin-login-error" : undefined} className="h-13 w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-12 pr-12 text-[15px] shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-[#17365f] focus:ring-4 focus:ring-[#17365f]/10" placeholder="Enter your password"/><button type="button" onClick={() => setShowPassword((visible) => !visible)} className="absolute right-3 top-1/2 flex -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700" aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</button></span>
+          </label>
+
+          {error && <div id="admin-login-error" role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700">{error}</div>}
+
+          <button disabled={loading} className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#102846] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-[#102846]/15 transition hover:bg-[#17365f] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#17365f]/20 disabled:cursor-not-allowed disabled:opacity-60">{loading ? "Verifying secure access…" : "Access operations dashboard"}{!loading && <ArrowRight size={17} className="transition-transform group-hover:translate-x-1"/>}</button>
+        </form>
+
+        <div className="mt-7 flex items-start gap-3 border-t border-slate-200 pt-6 text-xs leading-5 text-slate-500"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-600"/><p>Your session is encrypted, HTTP-only, and protected by rate-limited sign-in controls.</p></div>
+        <p className="mt-10 text-center text-[11px] uppercase tracking-[0.14em] text-slate-400">Authorized personnel only</p>
+      </div>
+    </section>
+  </main>;
 }
 
 function FulfillmentModal({ order, onClose, onSaved }: { order: AdminOrder; onClose: () => void; onSaved: () => void }) {
