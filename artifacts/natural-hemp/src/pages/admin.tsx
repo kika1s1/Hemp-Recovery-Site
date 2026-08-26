@@ -96,10 +96,10 @@ function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
       <div className="absolute -left-28 bottom-20 h-80 w-80 rounded-full border border-white/5"/>
       <div className="absolute -left-12 bottom-36 h-48 w-48 rounded-full border border-white/5"/>
       <div className="relative z-10 flex w-full max-w-2xl flex-col">
-        <div className="flex items-center gap-3">
+        <a href="/" aria-label="Go to Natural Hemp Topicals home page" className="flex w-fit items-center gap-3 rounded-xl outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0b213e]">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white font-serif text-xl font-black text-[#102846] shadow-lg shadow-black/10">N</div>
           <div><p className="text-sm font-bold tracking-[0.16em]">NATURAL HEMP TOPICALS</p><p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-white/45">Operations portal</p></div>
-        </div>
+        </a>
 
         <div className="my-auto py-16">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-emerald-300/80">Command center</p>
@@ -122,10 +122,10 @@ function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
     <section className="relative flex min-h-screen items-center justify-center bg-[#f7f8fa] px-5 py-10 sm:px-10 lg:px-12 xl:px-20">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent lg:hidden"/>
       <div className="w-full max-w-md">
-        <div className="mb-10 flex items-center gap-3 lg:hidden">
+        <a href="/" aria-label="Go to Natural Hemp Topicals home page" className="mb-10 flex w-fit items-center gap-3 rounded-xl outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-[#17365f] focus-visible:ring-offset-4 lg:hidden">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#102846] font-serif text-xl font-black text-white">N</div>
           <div><p className="text-sm font-bold tracking-[0.12em] text-[#102846]">NATURAL HEMP TOPICALS</p><p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-slate-400">Operations portal</p></div>
-        </div>
+        </a>
 
         <div className="mb-8">
           <h2 className="font-serif text-4xl font-bold tracking-tight text-[#102846]">Welcome back</h2>
