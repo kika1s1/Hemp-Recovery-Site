@@ -142,7 +142,7 @@ function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
 
           {error && <div id="admin-login-error" role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700">{error}</div>}
 
-          <button disabled={loading} className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#102846] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-[#102846]/15 transition hover:bg-[#17365f] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#17365f]/20 disabled:cursor-not-allowed disabled:opacity-60">{loading ? "Verifying secure access…" : "Access operations dashboard"}{!loading && <ArrowRight size={17} className="transition-transform group-hover:translate-x-1"/>}</button>
+          <button disabled={loading} className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#102846] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-[#102846]/15 transition hover:bg-[#17365f] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#17365f]/20 disabled:cursor-not-allowed disabled:opacity-60">{loading ? "Verifying secure access…" : "Login"}{!loading && <ArrowRight size={17} className="transition-transform group-hover:translate-x-1"/>}</button>
         </form>
 
         <div className="mt-7 flex items-start gap-3 border-t border-slate-200 pt-6 text-xs leading-5 text-slate-500"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-600"/><p>Your session is encrypted, HTTP-only, and protected by rate-limited sign-in controls.</p></div>
