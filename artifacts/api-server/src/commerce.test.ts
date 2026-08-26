@@ -70,4 +70,9 @@ describe('Stripe demo configuration', () => {
     process.env.STRIPE_SECRET_KEY = 'not-a-stripe-key';
     assert.deepEqual(await getStripeStatus(), { configured: false, mode: null, source: null });
   });
+
+  test('rejects example placeholder keys', async () => {
+    process.env.STRIPE_SECRET_KEY = 'sk_test_REPLACE_WITH_YOUR_TEST_SECRET_KEY';
+    assert.deepEqual(await getStripeStatus(), { configured: false, mode: null, source: null });
+  });
 });

@@ -9,6 +9,9 @@ type StripeCredentials = {
 };
 
 function modeFromKey(secretKey: string): 'test' | 'live' {
+  if (/REPLACE_WITH|YOUR_(TEST|LIVE)_SECRET/i.test(secretKey)) {
+    throw new Error('Stripe secret key is still a placeholder.');
+  }
   if (secretKey.startsWith('sk_test_')) return 'test';
   if (secretKey.startsWith('sk_live_')) return 'live';
   throw new Error('Stripe secret key must begin with sk_test_ or sk_live_.');
