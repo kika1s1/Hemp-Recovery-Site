@@ -128,8 +128,6 @@ function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
         </div>
 
         <div className="mb-8">
-          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#102846] shadow-sm"><LockKeyhole size={21}/></div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c8332e]">Secure administrator access</p>
           <h2 className="font-serif text-4xl font-bold tracking-tight text-[#102846]">Welcome back</h2>
           <p className="mt-3 text-sm leading-6 text-slate-500">Sign in to manage sales, orders, products, and customer shipments.</p>
         </div>
