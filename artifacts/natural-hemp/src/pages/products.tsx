@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { PRODUCTS } from "@/data/products";
-import { ArrowRight, ShieldCheck } from "lucide-react";
-import { PreorderModal } from "@/components/PreorderModal";
-import { PreorderProgress } from "@/components/PreorderProgress";
+import { ArrowRight, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import { useToast } from "@/hooks/use-toast";
 
 import recoveryProLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306c462177830d76cab1a7c_1786989228874.png";
 import swingOilLabel from "@assets/c87ce90a0d0e309e0d67ce0b0baf38bc4a9db7b23b702d77a44f70f678ddc9_1786996908597.png";
@@ -19,7 +18,8 @@ const images: Record<string, string> = {
 };
 
 export default function Products() {
-  const [activePreorder, setActivePreorder] = useState<{ slug: string; name: string; price: number } | null>(null);
+  const { addItem } = useCart();
+  const { toast } = useToast();
 
   return (
     <div className="pt-24 pb-20 bg-background min-h-screen">
@@ -44,14 +44,15 @@ export default function Products() {
           </motion.p>
         </div>
 
-        {/* Pre-order progress */}
+        {/* Fulfillment promise */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="max-w-md mb-16"
+          className="max-w-xl mb-16 bg-white border border-border rounded-xl p-4 flex items-start gap-3"
         >
-          <PreorderProgress />
+          <Truck className="text-primary shrink-0" size={21} />
+          <div><p className="font-semibold text-sm">Planned fulfillment with tracked delivery</p><p className="text-xs text-muted-foreground mt-1">Every paid order moves through processing, packing, carrier handoff, and live shipment tracking.</p></div>
         </motion.div>
 
         {/* Products List */}
@@ -121,11 +122,11 @@ export default function Products() {
 
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
-                      data-testid={`btn-preorder-${product.slug}`}
-                      onClick={() => setActivePreorder({ slug: product.slug, name: product.name, price: product.price })}
+                      data-testid={`btn-add-${product.slug}`}
+                      onClick={() => { addItem(product); toast({ title: "Added to cart", description: `${product.name} is ready for checkout.` }); }}
                       className="flex-1 bg-primary text-primary-foreground font-semibold py-3.5 px-6 rounded-xl hover:bg-primary/90 transition-colors text-center"
                     >
-                      Pre-Order — ${product.price.toFixed(2)}
+                      <span className="inline-flex items-center gap-2"><ShoppingBag size={17} />Add to cart — ${product.price.toFixed(2)}</span>
                     </button>
                     <Link
                       href={`/products/${product.slug}`}
@@ -149,17 +150,10 @@ export default function Products() {
           className="mt-20 bg-secondary/10 border border-secondary/20 rounded-2xl p-6 text-center max-w-xl mx-auto"
         >
           <p className="text-foreground font-semibold mb-1">Free shipping on 5+ bottles</p>
-          <p className="text-sm text-foreground/60">Otherwise a flat $5.00 shipping fee applies. Orders ship once we reach 100 pre-orders.</p>
+          <p className="text-sm text-foreground/60">Otherwise a flat $5.00 shipping fee applies. A carrier tracking number is provided for every shipment.</p>
         </motion.div>
 
       </div>
-
-      {activePreorder && (
-        <PreorderModal
-          product={activePreorder}
-          onClose={() => setActivePreorder(null)}
-        />
-      )}
     </div>
   );
 }

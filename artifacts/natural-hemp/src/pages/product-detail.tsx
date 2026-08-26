@@ -1,11 +1,10 @@
-import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { PRODUCTS, SHARED_CREDENTIALS } from "@/data/products";
-import { ArrowLeft, CheckCircle2, ShieldCheck } from "lucide-react";
-import { PreorderModal } from "@/components/PreorderModal";
-import { PreorderProgress } from "@/components/PreorderProgress";
+import { ArrowLeft, CheckCircle2, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import { useToast } from "@/hooks/use-toast";
 
 import recoveryProLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306c462177830d76cab1a7c_1786989228874.png";
 import swingOilLabel from "@assets/c87ce90a0d0e309e0d67ce0b0baf38bc4a9db7b23b702d77a44f70f678ddc9_1786996908597.png";
@@ -33,7 +32,8 @@ const bgImages: Record<string, string> = {
 
 export default function ProductDetail() {
   const { slug } = useParams();
-  const [showPreorder, setShowPreorder] = useState(false);
+  const { addItem } = useCart();
+  const { toast } = useToast();
   const product = PRODUCTS.find((p) => p.slug === slug);
 
   useEffect(() => {
@@ -150,21 +150,22 @@ export default function ProductDetail() {
               <p className="text-muted-foreground text-sm leading-relaxed">{product.ingredients}</p>
             </div>
 
-            {/* Pre-order progress */}
-            <div className="mb-6">
-              <PreorderProgress />
+            {/* Shipping plan */}
+            <div className="mb-6 bg-white/80 border border-border rounded-xl p-4 flex gap-3">
+              <Truck size={20} className="text-primary shrink-0" />
+              <div><p className="font-semibold text-sm">Tracked shipping included</p><p className="text-xs text-muted-foreground mt-1">Follow processing, packing, carrier handoff, and delivery from your order page.</p></div>
             </div>
 
             {/* CTA */}
             <button
-              data-testid={`btn-preorder-detail-${product.slug}`}
-              onClick={() => setShowPreorder(true)}
+              data-testid={`btn-add-detail-${product.slug}`}
+              onClick={() => { addItem(product); toast({ title: "Added to cart", description: `${product.name} is ready for checkout.` }); }}
               className="w-full bg-primary text-primary-foreground font-semibold py-4 px-8 rounded-xl hover:bg-primary/90 transition-colors text-lg"
             >
-              Pre-Order — ${product.price.toFixed(2)}
+              <span className="inline-flex items-center gap-2"><ShoppingBag size={19} />Add to cart — ${product.price.toFixed(2)}</span>
             </button>
             <p className="text-xs text-center text-muted-foreground mt-2">
-              Ships when we hit 100 pre-orders. Free shipping on 5+ bottles.
+              Secure Stripe checkout. Free shipping on 5+ bottles.
             </p>
           </motion.div>
         </div>
@@ -206,13 +207,6 @@ export default function ProductDetail() {
         </div>
 
       </div>
-
-      {showPreorder && (
-        <PreorderModal
-          product={{ slug: product.slug, name: product.name, price: product.price }}
-          onClose={() => setShowPreorder(false)}
-        />
-      )}
     </div>
   );
 }

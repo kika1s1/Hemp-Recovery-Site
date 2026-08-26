@@ -4,8 +4,8 @@ export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground pt-16 pb-8 border-t-4 border-secondary">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12 lg:mb-16">
+          <div className="sm:col-span-2">
             <span className="font-serif text-2xl font-bold tracking-tight text-white mb-4 block">
               NATURAL HEMP<span className="text-secondary">.</span>
             </span>
@@ -51,7 +51,7 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="border-t border-primary-foreground/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-primary-foreground/60">
+        <div className="border-t border-primary-foreground/20 pt-8 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-4 text-center lg:text-left text-sm text-primary-foreground/60">
           <p>&copy; {new Date().getFullYear()} Natural Hemp Topicals. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="https://instagram.com/naturalhemptopicals" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">

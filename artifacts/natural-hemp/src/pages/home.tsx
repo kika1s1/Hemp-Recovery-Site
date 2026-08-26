@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
 import { Link } from "wouter";
 import { PRODUCTS } from "@/data/products";
 import { Button } from "@/components/ui/button";
@@ -9,12 +10,12 @@ import allProductsLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306
 import missionImage from "@assets/3d4a01f09b5760e178ff61a3ebff0c7f9a47bf40144c51637e2c230b1e5c84_1777647121174.png";
 import recoveryProLabel from "@assets/0de13f0a9b928b2c6927f02031f6f63f6c4ed67306c462177830d76cab1a7c_1786989228874.png";
 
-const FADE_UP = {
+const FADE_UP: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
 };
 
-const STAGGER = {
+const STAGGER: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
 };
