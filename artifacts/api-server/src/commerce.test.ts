@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 import { createAdminSession, isAdminSession, validateAdminCredentials } from './adminAuth';
+import { createOrderAccessSession, readOrderAccessSession } from './orderAccessAuth';
 import { calculateOrderTotals, normalizeCart } from './commerce';
 import { createTrackingUrl, validateFulfillment } from './fulfillment';
 import { getStripeStatus } from './stripeClient';
@@ -47,6 +48,21 @@ describe('super-admin session protection', () => {
     const session = createAdminSession('admin@naturalhemp.com');
     assert.equal(isAdminSession(session), true);
     assert.equal(isAdminSession(`${session}tampered`), false);
+  });
+});
+
+describe('customer order session protection', () => {
+  test('normalizes order credentials, validates sessions, and rejects tampering', () => {
+    process.env.CUSTOMER_SESSION_SECRET = 'test-customer-session-secret-that-is-long';
+    const session = createOrderAccessSession(' nht-2026-abc123 ', ' Customer@Example.com ');
+    assert.deepEqual(readOrderAccessSession(session), {
+      orderNumber: 'NHT-2026-ABC123',
+      email: 'customer@example.com',
+      exp: readOrderAccessSession(session)?.exp,
+    });
+    assert.equal(readOrderAccessSession(`${session}tampered`), null);
+    assert.equal(readOrderAccessSession(`${session}.unexpected`), null);
+    delete process.env.CUSTOMER_SESSION_SECRET;
   });
 });
 

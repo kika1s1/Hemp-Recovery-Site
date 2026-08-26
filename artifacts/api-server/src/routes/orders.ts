@@ -4,8 +4,21 @@ import type Stripe from 'stripe';
 import { getStripeStatus, getUncachableStripeClient } from '../stripeClient';
 import { storage } from '../storage';
 import { calculateOrderTotals, normalizeCart, type CartInput } from '../commerce';
+import { createOrderAccessSession, orderAccessCookie, readOrderAccessSession } from '../orderAccessAuth';
 
 const router: IRouter = Router();
+const orderLoginAttempts = new Map<string, { count: number; resetAt: number }>();
+const ORDER_LOGIN_LIMIT = 8;
+const ORDER_LOGIN_WINDOW_MS = 15 * 60 * 1000;
+
+function getActiveLoginAttempt(key: string, now: number) {
+  const attempt = orderLoginAttempts.get(key);
+  if (attempt && attempt.resetAt <= now) {
+    orderLoginAttempts.delete(key);
+    return undefined;
+  }
+  return attempt;
+}
 
 function publicBaseUrl(req: Request) {
   if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.replace(/\/$/, '');
@@ -118,12 +131,52 @@ router.get('/orders/success', async (req, res) => {
   }
 });
 
-router.get('/orders/track', async (req, res) => {
-  const orderNumber = typeof req.query.orderNumber === 'string' ? req.query.orderNumber.trim() : '';
-  const email = typeof req.query.email === 'string' ? req.query.email.trim() : '';
+router.get('/orders/session', (req, res) => {
+  const session = readOrderAccessSession(req.cookies?.[orderAccessCookie.name]);
+  return res.json({ authenticated: Boolean(session), orderNumber: session?.orderNumber ?? null });
+});
+
+router.post('/orders/login', async (req, res) => {
+  const key = req.ip || 'unknown';
+  const now = Date.now();
+  const attempt = getActiveLoginAttempt(key, now);
+  if (attempt && attempt.count >= ORDER_LOGIN_LIMIT) {
+    res.set('Retry-After', String(Math.ceil((attempt.resetAt - now) / 1000)));
+    return res.status(429).json({ error: 'Too many attempts. Please wait 15 minutes and try again.' });
+  }
+  const orderNumber = typeof req.body.orderNumber === 'string' ? req.body.orderNumber.trim() : '';
+  const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
   if (!orderNumber || !email) return res.status(400).json({ error: 'Order number and email are required.' });
-  const order = await storage.getOrderForTracking(orderNumber, email);
-  if (!order) return res.status(404).json({ error: 'No order matched those details.' });
+  try {
+    const order = await storage.getOrderForTracking(orderNumber, email);
+    if (!order) {
+      orderLoginAttempts.set(key, {
+        count: (attempt?.count ?? 0) + 1,
+        resetAt: attempt?.resetAt ?? now + ORDER_LOGIN_WINDOW_MS,
+      });
+      return res.status(401).json({ error: 'The order number and email did not match our records.' });
+    }
+    orderLoginAttempts.delete(key);
+    res.cookie(orderAccessCookie.name, createOrderAccessSession(order.orderNumber, order.customerEmail), orderAccessCookie.options);
+    return res.json({ authenticated: true });
+  } catch (error: any) {
+    return res.status(500).json({ error: error?.message || 'Unable to start order session.' });
+  }
+});
+
+router.post('/orders/logout', (_req, res) => {
+  res.clearCookie(orderAccessCookie.name, { path: '/' });
+  return res.json({ authenticated: false });
+});
+
+router.get('/orders/track', async (req, res) => {
+  const session = readOrderAccessSession(req.cookies?.[orderAccessCookie.name]);
+  if (!session) return res.status(401).json({ error: 'Please log in to track your order.' });
+  const order = await storage.getOrderForTracking(session.orderNumber, session.email);
+  if (!order) {
+    res.clearCookie(orderAccessCookie.name, { path: '/' });
+    return res.status(404).json({ error: 'This order is no longer available.' });
+  }
   return res.json({ order });
 });
 
